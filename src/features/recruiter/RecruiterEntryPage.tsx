@@ -278,9 +278,9 @@ export function RecruiterEntryPage() {
             </div>
 
             {/* Step 2 & Step 3 Grid */}
-            <div className="grid gap-6 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               {/* Optional Technical Focus Areas */}
-              <Card className="space-y-4 p-5 sm:p-6 lg:col-span-7">
+              <Card className="min-w-0 space-y-4 p-4 sm:p-6 lg:col-span-7">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <Layers className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -318,7 +318,7 @@ export function RecruiterEntryPage() {
               </Card>
 
               {/* Preferred CV Language */}
-              <Card className="space-y-4 p-5 sm:p-6 lg:col-span-5">
+              <Card className="min-w-0 space-y-4 p-4 sm:p-6 lg:col-span-5">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <Globe className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -358,9 +358,9 @@ export function RecruiterEntryPage() {
             </div>
 
             {/* Action Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-default bg-bg-secondary p-4 sm:p-5">
-              <div className="flex flex-wrap items-center gap-3">
-                <Button type="submit" variant="primary" size="lg">
+            <div className="flex flex-col gap-3 rounded-2xl border border-border-default bg-bg-secondary p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-5">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                <Button type="submit" variant="primary" size="lg" className="w-full sm:w-auto">
                   <span>{t('recruiter:entry.analyzeCta')}</span>
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                 </Button>
@@ -368,13 +368,14 @@ export function RecruiterEntryPage() {
                   to={`/career/cv-builder?${buildQueryString()}`}
                   variant="secondary"
                   size="lg"
+                  className="w-full sm:w-auto"
                 >
                   <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
                   <span>{t('recruiter:entry.directCvCta')}</span>
                 </ButtonLink>
               </div>
 
-              <ButtonLink to="/portfolio" variant="ghost" size="md">
+              <ButtonLink to="/portfolio" variant="ghost" size="md" className="w-full sm:w-auto">
                 {t('recruiter:entry.fullPortfolioCta')}
               </ButtonLink>
             </div>

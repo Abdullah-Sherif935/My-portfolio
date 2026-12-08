@@ -245,16 +245,17 @@ export function RecruiterResultsPage() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                 <ButtonLink
                   to={`/career/cv-builder?${currentQueryString}`}
                   variant="primary"
                   size="md"
+                  className="w-full sm:w-auto"
                 >
                   <FileDown className="h-4 w-4" aria-hidden="true" />
                   <span>{t('recruiter:results.generateCv')}</span>
                 </ButtonLink>
-                <ButtonLink to="/portfolio" variant="secondary" size="md">
+                <ButtonLink to="/portfolio" variant="secondary" size="md" className="w-full sm:w-auto">
                   <span>{t('recruiter:results.viewFullPortfolio')}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </ButtonLink>
@@ -317,9 +318,9 @@ export function RecruiterResultsPage() {
       <section className="py-10 sm:py-14">
         <Container className="space-y-10">
           {/* 0. Deterministic Compatibility Assessment & Explainable Breakdown */}
-          <Card className="space-y-6 p-5 sm:p-6">
+          <Card className="min-w-0 space-y-6 overflow-hidden p-4 sm:p-6">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <Gauge className="h-5 w-5 text-accent" aria-hidden="true" />
                   <h2 className="text-lg font-bold text-text-primary sm:text-xl">
@@ -345,7 +346,7 @@ export function RecruiterResultsPage() {
                 </p>
               </div>
 
-              <div className="flex shrink-0 items-center gap-4 rounded-2xl border border-accent-border bg-bg-primary px-5 py-4">
+              <div className="flex shrink-0 items-center justify-center gap-4 self-stretch rounded-2xl border border-accent-border bg-bg-primary px-5 py-4 sm:self-start lg:self-auto">
                 <div className="text-center">
                   <div className="font-mono text-3xl font-bold text-accent sm:text-4xl">
                     {compatibility.overallScore}
@@ -359,11 +360,11 @@ export function RecruiterResultsPage() {
             </div>
 
             {/* 6-Dimension Weighted Breakdown */}
-            <div className="grid gap-3 border-t border-border-default pt-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 border-t border-border-default pt-5 sm:grid-cols-2 lg:grid-cols-3">
               {compatibility.breakdown.map((dim) => (
                 <div
                   key={dim.key}
-                  className="space-y-1.5 rounded-xl border border-border-default bg-bg-primary p-3.5"
+                  className="min-w-0 space-y-1.5 rounded-xl border border-border-default bg-bg-primary p-3.5"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-semibold text-text-primary">
@@ -390,9 +391,9 @@ export function RecruiterResultsPage() {
             {(compatibility.matchedSkills.length > 0 ||
               compatibility.partialSkills.length > 0 ||
               compatibility.missingSkills.length > 0) && (
-              <div className="grid gap-4 border-t border-border-default pt-5 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 border-t border-border-default pt-5 lg:grid-cols-3">
                 {/* Verified Matching Skills */}
-                <div className="space-y-2.5 rounded-xl border border-success/30 bg-success-subtle/30 p-4">
+                <div className="min-w-0 space-y-2.5 rounded-xl border border-success/30 bg-success-subtle/30 p-3.5 sm:p-4">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-success">
                     <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>
@@ -431,7 +432,7 @@ export function RecruiterResultsPage() {
                 </div>
 
                 {/* Partially Matching Skills */}
-                <div className="space-y-2.5 rounded-xl border border-accent-border bg-accent-subtle/20 p-4">
+                <div className="min-w-0 space-y-2.5 rounded-xl border border-accent-border bg-accent-subtle/20 p-3.5 sm:p-4">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent">
                     <CircleMinus className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>
@@ -468,7 +469,7 @@ export function RecruiterResultsPage() {
                 </div>
 
                 {/* Missing / Unverified Requirements */}
-                <div className="space-y-2.5 rounded-xl border border-border-default bg-bg-primary p-4">
+                <div className="min-w-0 space-y-2.5 rounded-xl border border-border-default bg-bg-primary p-3.5 sm:p-4">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text-secondary">
                     <AlertCircle className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
                     <span>

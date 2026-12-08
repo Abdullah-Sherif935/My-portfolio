@@ -1,5 +1,4 @@
 import {
-  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -28,6 +27,9 @@ interface CvA4PaginatedPreviewProps {
  * Renders a CV as real, discrete A4 paper sheets (210mm × 297mm) in the live preview,
  * measuring each block's exact rendered height at printable A4 width (184mm) so that
  * live preview pagination matches the exported A4 PDF 1-to-1.
+ *
+ * Mobile-safe scaling: each 210mm sheet is positioned absolutely inside an explicitly
+ * scaled slot so its intrinsic 210mm width NEVER expands CSS Grid/Flex parents on phones.
  */
 export function CvA4PaginatedPreview({
   blocks,
@@ -42,14 +44,19 @@ export function CvA4PaginatedPreview({
   const pageWidthProbeRef = useRef<HTMLDivElement>(null);
 
   const [pages, setPages] = useState<CvFlowBlock[][]>(() => [blocks]);
-  const [scale, setScale] = useState<number>(1);
+  const [scale, setScale] = useState<number>(() => {
+    if (typeof window === 'undefined') return 1;
+    // Safe initial estimate for mobile before first layout measurement (avoids wide flash)
+    const approxAvailable = Math.max(260, window.innerWidth - 48);
+    return Math.min(1, approxAvailable / 794);
+  });
   const [sheetSizePx, setSheetSizePx] = useState<{ w: number; h: number }>({
     w: 794,
     h: 1123,
   });
 
-  // Track responsive scale so 210mm A4 sheet fits smoothly inside any viewport width
-  useEffect(() => {
+  // Track responsive scale synchronously so 210mm A4 sheet ALWAYS fits inside any viewport width
+  useLayoutEffect(() => {
     const updateScale = () => {
       const container = viewportRef.current;
       const wProbe = pageWidthProbeRef.current;
@@ -69,7 +76,11 @@ export function CvA4PaginatedPreview({
     if (viewportRef.current) {
       ro.observe(viewportRef.current);
     }
-    return () => ro.disconnect();
+    window.addEventListener('resize', updateScale);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateScale);
+    };
   }, []);
 
   // Measure real block heights & compute exact A4 page buckets
@@ -158,7 +169,10 @@ export function CvA4PaginatedPreview({
   };
 
   return (
-    <div ref={viewportRef} className="cv-a4-viewport relative w-full">
+    <div
+      ref={viewportRef}
+      className="cv-a4-viewport relative w-full min-w-0 max-w-full overflow-hidden print:overflow-visible"
+    >
       {/* Off-screen physical unit probes & exact-width block measurer (hidden on screen & print) */}
       <div
         aria-hidden="true"
@@ -180,20 +194,22 @@ export function CvA4PaginatedPreview({
       </div>
 
       {/* Rendered Discrete A4 Pages (WYSIWYG on Screen & 1-to-1 on Print/PDF) */}
-      <div className="cv-a4-stack flex flex-col items-center gap-9 pt-5 print:block print:gap-0 print:pt-0">
+      <div className="cv-a4-stack flex w-full min-w-0 flex-col items-center gap-8 pt-6 pb-2 print:block print:gap-0 print:pt-0 print:pb-0">
         {pages.map((pageBlocks, pageIndex) => {
           const isLastPage = pageIndex === pages.length - 1;
           const pageNumber = pageIndex + 1;
           const totalPages = pages.length;
+          const scaledW = Math.floor(sheetSizePx.w * scale);
+          const scaledH = Math.ceil(sheetSizePx.h * scale);
 
           return (
             <div
               key={pageIndex}
               dir="ltr"
-              className="cv-a4-page-slot relative print:m-0"
+              className="cv-a4-page-slot relative max-w-full shrink-0 print:m-0"
               style={{
-                width: `${Math.round(sheetSizePx.w * scale)}px`,
-                height: `${Math.round(sheetSizePx.h * scale)}px`,
+                width: `${scaledW}px`,
+                height: `${scaledH}px`,
               }}
             >
               {/* Screen-only subtle page label above each sheet */}
@@ -218,7 +234,7 @@ export function CvA4PaginatedPreview({
                   transformOrigin: 'top left',
                 }}
                 className={cn(
-                  'cv-a4-page relative box-border flex flex-col overflow-hidden rounded-[4px] border border-slate-300/80 bg-white text-slate-900 shadow-xl print:transform-none print:rounded-none print:border-0 print:shadow-none',
+                  'cv-a4-page absolute top-0 left-0 box-border flex flex-col overflow-hidden rounded-[4px] border border-slate-300/80 bg-white text-slate-900 shadow-xl print:relative print:top-auto print:left-auto print:transform-none print:rounded-none print:border-0 print:shadow-none',
                   !isLastPage && 'cv-a4-page-break'
                 )}
               >

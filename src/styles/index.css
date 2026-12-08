@@ -112,9 +112,11 @@ html[lang='ar'] .font-mono {
   size: A4 portrait;
   margin: 0;
   background: #ffffff;
+
 }
 
 @media print {
+
   :root,
   :root[data-theme='dark'],
   :root[data-theme='light'] {
@@ -129,7 +131,7 @@ html[lang='ar'] .font-mono {
   html,
   body,
   #root,
-  #root > div,
+  #root>div,
   main {
     background: #ffffff !important;
     background-color: #ffffff !important;
@@ -145,7 +147,7 @@ html[lang='ar'] .font-mono {
   }
 
   /* Neutralize PageTransition motion wrappers during print to avoid stacking/clip artifacts */
-  main > div {
+  main>div {
     transform: none !important;
     opacity: 1 !important;
     background: #ffffff !important;
@@ -155,49 +157,52 @@ html[lang='ar'] .font-mono {
     display: none !important;
   }
 
-  .cv-a4-viewport,
-  .cv-a4-stack {
-    display: block !important;
-    width: 210mm !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
+    .cv-a4-viewport,
+    .cv-a4-stack {
+      display: block !important;
+      width: 210mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
 
-  .cv-a4-page-slot {
-    width: 210mm !important;
-    height: 296.8mm !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-  }
+    .cv-a4-page-slot {
+      width: 210mm !important;
+      height: 296.8mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
 
-  .cv-a4-page {
-    width: 210mm !important;
-    height: 296.8mm !important;
-    transform: none !important;
-    margin: 0 !important;
-    box-shadow: none !important;
-    border: none !important;
-    border-radius: 0 !important;
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
+    .cv-a4-page {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      width: 210mm !important;
+      height: 296.8mm !important;
+      transform: none !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
 
-  .cv-a4-page-break {
-    break-after: page;
-    page-break-after: always;
-  }
+    .cv-a4-page-break {
+      break-after: page;
+      page-break-after: always;
+    }
 
-  .cv-modern-header {
-    background-color: #0b1120 !important;
-    color: #ffffff !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
+    .cv-modern-header {
+      background-color: #0b1120 !important;
+      color: #ffffff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
 
-  a {
-    text-decoration: underline;
+    a {
+      text-decoration: underline;
+    }
   }
-}
